@@ -64,15 +64,15 @@ python3 -m pytest tests/ -v
 └──────────────────┬───────────────────────────┘
                    │
 ┌──────────────────▼───────────────────────────┐
-│              Agent Runtime (agent.py)         │
-│                                                │
-│   while turn < max_turns:                      │
-│     response = llm.chat(messages, tools)       │
-│     if final → 返回给用户                       │
-│     if tool_call → 执行工具 → 结果回传 → 继续   │
-└────┬──────────────────────┬──────────────────┘
-     │                      │
-┌────▼──────┐    ┌──────────▼──────────┐
+│              Agent Runtime (agent.py)        │
+│                                              │
+│   while turn < max_turns:                    │
+│     response = llm.chat(messages, tools)     │
+│     if final → 返回给用户                      │
+│     if tool_call → 执行工具 → 结果回传 → 继续    │
+└────┬─────────────────────— ─┬──────────────────┘
+     │                       │
+┌────▼──────┐     ┌──────────▼──────────┐
 │  Session   │    │   Tool Registry     │
 │  Manager   │    │  ┌────────────────┐ │
 │ ┌────────┐ │    │  │  calculator    │ │
